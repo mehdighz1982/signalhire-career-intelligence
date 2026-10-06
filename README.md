@@ -17,6 +17,8 @@ Private, cybersecurity-first job intelligence and application tracking.
 
 Official ATS/career portals are the primary evidence sources. LinkedIn is used through user-imported links or permitted provider APIs; the application never stores LinkedIn passwords or scrapes authenticated pages. A job is only closed after an explicit closed/removed signal.
 
+The first catalog contains high-priority companies recovered from the supplied matrix. The source framework is designed to add the broader S&P 100 and sector-target catalog after each portal is verified; a URL is never fabricated merely to make the directory look complete.
+
 ## Local development
 
 ```bash
