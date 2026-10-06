@@ -1,0 +1,27 @@
+name: Refresh job sources
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 12,20 * * *'
+
+permissions:
+  contents: read
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Refresh configured sources
+        run: node scripts/refresh-jobs.mjs
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          JOB_SEARCH_API_KEY: ${{ secrets.JOB_SEARCH_API_KEY }}
+          JOB_SEARCH_PROVIDER: ${{ vars.JOB_SEARCH_PROVIDER }}
